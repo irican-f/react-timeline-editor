@@ -15,7 +15,7 @@ export type EditActionProps = CommonProp & {
   dragLineData: DragLineData;
   setEditorData: (params: TimelineRow[]) => void;
   handleTime: (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => number;
-  areaRef: React.RefObject<HTMLDivElement>;
+  areaRef: React.RefObject<HTMLDivElement | null>;
   /** 设置scroll left */
   deltaScrollLeft?: (delta: number) => void;
 };

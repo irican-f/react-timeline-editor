@@ -8,7 +8,7 @@ import { EditAction } from './edit_action';
 import './edit_row.less';
 
 export type EditRowProps = CommonProp & {
-  areaRef: React.RefObject<HTMLDivElement>;
+  areaRef: React.RefObject<HTMLDivElement | null>;
   rowData?: TimelineRow;
   style?: React.CSSProperties;
   dragLineData: DragLineData;

@@ -5,12 +5,12 @@ const DEFAULT_SPEED = 1;
 const MAX_SPEED = 3;
 const CRITICAL_SIZE = 10;
 
-export function useAutoScroll(target: React.RefObject<HTMLDivElement>) {
+export function useAutoScroll(target: React.RefObject<HTMLDivElement | null>) {
   const leftBoundRef = useRef(Number.MIN_SAFE_INTEGER);
   const rightBoundRef = useRef(Number.MAX_SAFE_INTEGER);
 
   const speed = useRef(DEFAULT_SPEED);
-  const frame = useRef<number>();
+  const frame = useRef<number | undefined>(undefined);
 
   const initAutoScroll = () => {
     if (target?.current) {

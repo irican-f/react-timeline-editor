@@ -5,7 +5,7 @@ import interact from 'interactjs';
 import { cloneElement, FC, ReactElement, useEffect, useRef } from 'react';
 
 interface InteractCompProps {
-  children: ReactElement;
+  children: ReactElement<any>;
   interactRef: React.MutableRefObject<Interactable | null>;
   draggable: boolean;
   draggableOptions: DraggableOptions;
@@ -15,9 +15,9 @@ interface InteractCompProps {
 
 export const InteractComp: FC<InteractCompProps> = ({ children, interactRef, draggable, resizable, draggableOptions, resizableOptions }) => {
   const nodeRef = useRef<HTMLElement>(null);
-  const interactable = useRef<Interactable | null>();
-  const draggableOptionsRef = useRef<DraggableOptions>();
-  const resizableOptionsRef = useRef<ResizableOptions>();
+  const interactable = useRef<Interactable | null>(null);
+  const draggableOptionsRef = useRef<DraggableOptions | undefined>(undefined);
+  const resizableOptionsRef = useRef<ResizableOptions | undefined>(undefined);
 
   useEffect(() => {
     draggableOptionsRef.current = { ...draggableOptions };
@@ -48,7 +48,7 @@ export const InteractComp: FC<InteractCompProps> = ({ children, interactRef, dra
       });
   };
 
-  return cloneElement(children as ReactElement, {
+  return cloneElement(children as ReactElement<any>, {
     ref: nodeRef,
     draggable: false,
   });

@@ -14,11 +14,11 @@ export type CursorProps = CommonProp & {
   /** 设置光标位置 */
   setCursor: (param: { left?: number; time?: number }) => boolean;
   /** 时间轴区域dom ref */
-  areaRef: React.RefObject<HTMLDivElement>;
+  areaRef: React.RefObject<HTMLDivElement | null>;
   /** 设置scroll left */
   deltaScrollLeft?: (delta: number) => void;
   /** 滚动同步ref（TODO: 该数据用于临时解决scrollLeft拖住时不同步问题） */
-  scrollSync: React.RefObject<ScrollSync>;
+  scrollSync: React.RefObject<ScrollSync | null>;
 };
 
 export const Cursor: FC<CursorProps> = ({
@@ -39,7 +39,7 @@ export const Cursor: FC<CursorProps> = ({
   onCursorDragEnd,
 }) => {
   const rowRnd = useRef<RowRndApi>(null);
-  const draggingLeft = useRef<undefined | number>();
+  const draggingLeft = useRef<undefined | number>(undefined);
 
   useEffect(() => {
     if (typeof draggingLeft.current === 'undefined') {

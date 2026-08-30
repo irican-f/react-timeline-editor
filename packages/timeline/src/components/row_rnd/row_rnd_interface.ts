@@ -58,7 +58,7 @@ export interface RowRndProps {
   /** Called on every drag pointer move so consumers can react to deltaY without horizontal grid steps. */
   onDragVerticalTick?: RndDragVerticalTickCallback;
   onDragEnd?: RndDragEndCallback;
-  parentRef: RefObject<HTMLDivElement>;
+  parentRef: RefObject<HTMLDivElement | null>;
   deltaScrollLeft?: (delta: number) => void;
 
   children?: ReactNode;

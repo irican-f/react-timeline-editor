@@ -378,9 +378,9 @@ export const RowDnd = React.forwardRef<RowRndApi, RowRndProps>(
           onend: handleResizeStop,
         }}
       >
-        {React.cloneElement(children as ReactElement, {
+        {React.cloneElement(children as ReactElement<any>, {
           style: {
-            ...((children as ReactElement).props.style || {}),
+            ...((children as ReactElement<any>).props.style || {}),
             left,
             width,
           },
